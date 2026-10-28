@@ -16,12 +16,15 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M0/M1 | Workspace, solution scaffold, REST/GraphQL shell, data layer, observability, CI | Done |
 | M2 | OpenBao foundation — raft auto-unseal, transit envelope encryption, per-tenant DEKs, `IFieldCipher`, blind indexes, `[PiiClass]` Dapper protection, rotation/rewrap, crypto-shred | Done |
 | M3 | Control plane — OpenIddict OIDC server, users/groups/roles, role→visibility masking, tenant provisioning pipeline, borrower invites, rate limits | Done |
+| M4 | Tenant data plane — DbUp rolling migrations inside keyed files, repository seam + isolation proofs, encrypted backup/restore (VACUUM INTO + sha256 manifests), crypto-shred erasure, data-plane runbook | Done |
 
 ## Wiki pages
 
 - [[Security Model]] — the ten non-negotiable invariants
 - [[Identity and Tenancy]] — OIDC endpoints, roles, tenant resolution,
   invites, rate limits
+- [[Data Plane]] — per-tenant SQLCipher vaults: lifecycle, migrations,
+  backup/restore, crypto-shredding
 
 ## Key docs (in repo)
 
@@ -29,6 +32,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 - `docs/megaplan-mpe-63.md` — milestone plan
 - `docs/openbao-runbook.md` — transit keys, unseal, crypto-shred
 - `docs/identity-runbook.md` — OIDC clients, provisioning, invite ops
+- `docs/data-plane-runbook.md` — tenant-file ACLs, WAL concurrency,
+  backup/restore + erasure ops
 - `AGENTS.md` — invariants, coverage policy, workflow rules
 
 ## Verification
