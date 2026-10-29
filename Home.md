@@ -18,6 +18,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M3 | Control plane — OpenIddict OIDC server, users/groups/roles, role→visibility masking, tenant provisioning pipeline, borrower invites, rate limits | Done |
 | M4 | Tenant data plane — DbUp rolling migrations inside keyed files, repository seam + isolation proofs, encrypted backup/restore (VACUUM INTO + sha256 manifests), crypto-shred erasure, data-plane runbook | Done |
 | M5 | MISMO domain — catalog-driven JSON1 applications, encrypted party index + blind search, REST/GraphQL intake, lifecycle + role scoping, MISMO XML/ULDD interop, TRID clock, workflow seam | Done |
+| M6 | Data hygiene — hash-chained audit (tenant + control plane), audited reveal, access-review reports, generated PII data-map, Reg B 25-month retention gate, control-plane residual lifecycle | Done |
 
 ## Wiki pages
 
@@ -28,6 +29,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
   backup/restore, crypto-shredding
 - [[Applications and Intake]] — catalog-driven MISMO domain: JSON1
   documents, blind search, lifecycle, interop, TRID, workflow
+- [[Audit and Retention]] — hash-chained audit, audited reveal, PII
+  data-map, Reg B retention gate, residual lifecycle
 
 ## Key docs (in repo)
 
