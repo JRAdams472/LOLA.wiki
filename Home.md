@@ -17,6 +17,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M2 | OpenBao foundation — raft auto-unseal, transit envelope encryption, per-tenant DEKs, `IFieldCipher`, blind indexes, `[PiiClass]` Dapper protection, rotation/rewrap, crypto-shred | Done |
 | M3 | Control plane — OpenIddict OIDC server, users/groups/roles, role→visibility masking, tenant provisioning pipeline, borrower invites, rate limits | Done |
 | M4 | Tenant data plane — DbUp rolling migrations inside keyed files, repository seam + isolation proofs, encrypted backup/restore (VACUUM INTO + sha256 manifests), crypto-shred erasure, data-plane runbook | Done |
+| M5 | MISMO domain — catalog-driven JSON1 applications, encrypted party index + blind search, REST/GraphQL intake, lifecycle + role scoping, MISMO XML/ULDD interop, TRID clock, workflow seam | Done |
 
 ## Wiki pages
 
@@ -25,6 +26,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
   invites, rate limits
 - [[Data Plane]] — per-tenant SQLCipher vaults: lifecycle, migrations,
   backup/restore, crypto-shredding
+- [[Applications and Intake]] — catalog-driven MISMO domain: JSON1
+  documents, blind search, lifecycle, interop, TRID, workflow
 
 ## Key docs (in repo)
 
