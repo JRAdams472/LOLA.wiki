@@ -29,6 +29,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
   backup/restore, crypto-shredding
 - [[Applications and Intake]] — catalog-driven MISMO domain: JSON1
   documents, blind search, lifecycle, interop, TRID, workflow
+- [[Pricing and Rate Locks]] — PII-free MPEx egress, outbox evals, locks
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
 
