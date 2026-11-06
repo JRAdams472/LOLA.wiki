@@ -4,7 +4,8 @@
 data: MISMO-aligned borrower intake + a loan-officer console, backed by
 SQLCipher-encrypted SQLite files (one per tenant) with OpenBao envelope
 encryption, OpenIddict identity, and secured egress to MPEx
-(pricing/eligibility — PII-free) and ISPPr (document packages).
+(pricing/eligibility — PII-free), Zara (fee engine — PII-free), and
+ISPPr (document packages).
 
 Backend: C# / .NET 10, ASP.NET Core, Dapper + DbUp (no EF). Web clients:
 Next.js App Router + TypeScript (scaffolded in a later milestone).
@@ -19,6 +20,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M4 | Tenant data plane — DbUp rolling migrations inside keyed files, repository seam + isolation proofs, encrypted backup/restore (VACUUM INTO + sha256 manifests), crypto-shred erasure, data-plane runbook | Done |
 | M5 | MISMO domain — catalog-driven JSON1 applications, encrypted party index + blind search, REST/GraphQL intake, lifecycle + role scoping, MISMO XML/ULDD interop, TRID clock, workflow seam | Done |
 | M6 | Data hygiene — hash-chained audit (tenant + control plane), audited reveal, access-review reports, generated PII data-map, Reg B 25-month retention gate, control-plane residual lifecycle | Done |
+| M7 | Pricing — PII-free MPEx egress behind the firewall, outbox evals with live round-trip, `asOf` re-eval, rate locks with frozen-path enforcement | Done |
+| M8 | Fees — Zara adapter behind `IFeeService`, LE-section itemized fees, audited variant-scoped overrides, FHA-vs-conventional comparison batches | Done |
 
 ## Wiki pages
 
@@ -30,6 +33,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 - [[Applications and Intake]] — catalog-driven MISMO domain: JSON1
   documents, blind search, lifecycle, interop, TRID, workflow
 - [[Pricing and Rate Locks]] — PII-free MPEx egress, outbox evals, locks
+- [[Fees and Overrides]] — PII-free Zara egress, LE-section fees,
+  comparison variants, audited overrides
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
 
