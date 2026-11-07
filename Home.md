@@ -22,6 +22,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M6 | Data hygiene — hash-chained audit (tenant + control plane), audited reveal, access-review reports, generated PII data-map, Reg B 25-month retention gate, control-plane residual lifecycle | Done |
 | M7 | Pricing — PII-free MPEx egress behind the firewall, outbox evals with live round-trip, `asOf` re-eval, rate locks with frozen-path enforcement | Done |
 | M8 | Fees — Zara adapter behind `IFeeService`, LE-section itemized fees, audited variant-scoped overrides, FHA-vs-conventional comparison batches | Done |
+| M9 | Documents — ISPPr adapter behind `IDocumentService`, per-tenant vendor provisioning, manifest-bounded payloads, doc outbox + registry, presigned-URL downloads, template republish, erasure key-revoke | Done |
 
 ## Wiki pages
 
@@ -35,6 +36,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 - [[Pricing and Rate Locks]] — PII-free MPEx egress, outbox evals, locks
 - [[Fees and Overrides]] — PII-free Zara egress, LE-section fees,
   comparison variants, audited overrides
+- [[Documents and Disclosures]] — ISPPr adapter, per-tenant vendor
+  keys, manifest-bounded payloads, registry + presigned downloads
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
 
