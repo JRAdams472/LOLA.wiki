@@ -23,6 +23,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M7 | Pricing — PII-free MPEx egress behind the firewall, outbox evals with live round-trip, `asOf` re-eval, rate locks with frozen-path enforcement | Done |
 | M8 | Fees — Zara adapter behind `IFeeService`, LE-section itemized fees, audited variant-scoped overrides, FHA-vs-conventional comparison batches | Done |
 | M9 | Documents — ISPPr adapter behind `IDocumentService`, per-tenant vendor provisioning, manifest-bounded payloads, doc outbox + registry, presigned-URL downloads, template republish, erasure key-revoke | Done |
+| M10 | Document vault — streamed multipart uploads, magic-byte allowlist, chunked AEAD seal, per-tenant MinIO buckets, ClamAV quarantine→clean worker, signed capability downloads | Done |
 
 ## Wiki pages
 
@@ -38,6 +39,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
   comparison variants, audited overrides
 - [[Documents and Disclosures]] — ISPPr adapter, per-tenant vendor
   keys, manifest-bounded payloads, registry + presigned downloads
+- [[Borrower Document Vault]] — upload→quarantine→ClamAV→clean→
+  capability-download pipeline, cipher + seams, lifecycle
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
 
