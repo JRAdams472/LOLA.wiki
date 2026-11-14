@@ -1,0 +1,100 @@
+# Officer Console
+
+M11 shipped the loan-officer console (`clients/web`): a Next.js App
+Router + TypeScript surface over the existing API, styled to the
+GitHub-dark internal-tool convention. Every vendor boundary stays
+server-side — the browser never holds an access token and never calls
+MPEx, Zara, ISPPr, or MinIO directly.
+
+## Authentication — PKCE + BFF
+
+- Authorization-code + PKCE login against the API's OpenIddict server
+  (`lola-officer-console` client, `localhost:3200/callback`).
+- Tokens live server-side only: the app seals them into an httpOnly
+  JWE session cookie; a `/bff/[...path]` route proxies API calls and
+  attaches the bearer token itself. Download 302s (presigned
+  capability URLs) are surfaced to the browser, not followed.
+- Refresh rotation is deduplicated server-side; `lola.auth` on the IdP
+  side is `Secure`/`Lax`/`HttpOnly`.
+- Post-login `next`/`returnUrl` values are sanitized — only local
+  paths, and `\\` variants that WHATWG normalizes to `//host` are
+  rejected. BFF path segments reject `.`/`..`, backslashes, and
+  encoded slashes, so the proxy can't escape its `/api` prefix.
+
+## Pipeline
+
+![Pipeline](images/officer-pipeline.png)
+
+Active loans with borrower name (enriched server-side on
+`ApplicationMeta` — no per-row fetches), status chips, current step,
+version, and the TRID "LE due" countdown. New-loan drafts start from
+here; rows deep-link into the workspace.
+
+## Loan workspace
+
+![Workspace — masked](images/officer-workspace.png)
+
+Tabbed, catalog-driven 1003 (Borrowers / Employment & Income / Assets /
+Liabilities / Property & Loan / Steps / Audit) fed by a generated field
+map (`mismo-field-map.json` → `lib/field-map.ts`), so sections, labels,
+enums, and PII classes never drift from the domain catalog.
+
+- **Masked by default** — PII-class fields render `•••xxxx`; masked
+  inputs stay writable via a replace affordance that never round-trips
+  mask text.
+- **Audited reveal** — staff get a reveal affordance; the reason is
+  required and lands verbatim on the hash-chained audit log, the
+  unmasked doc swaps in with a persistent banner until re-mask:
+
+![Audited reveal](images/officer-revealed.png)
+
+- **Draft merge-patch / submitted corrections** — drafts `PATCH`;
+  submitted applications `POST /correct` (immutable-snapshot friendly);
+  422 `FieldError[]` maps onto the exact inputs and jumps to the first
+  error's section.
+- Steps and Audit tabs are lazy per-tab queries, so a reveal's audit
+  event is always fresh.
+
+## Closing Costs & Docs
+
+![Closing](images/officer-closing.png)
+
+Three columns on one surface:
+
+- **Loan Estimate fees** — LE sections (A/B/C/E + extras) from the Zara
+  eval; async `202`-poll recalculate; per-line overrides gated by a
+  required reason (audited, variant-scoped).
+- **Pricing & rate lock** — MPEx offers with eligible/ineligible rows;
+  lock and unlock are reason-gated and enforce the frozen-path rules
+  from M7.
+- **Packages & documents** — ISPPr-generated packages (kind + reason
+  codes, e.g. `le-package`) with completed-status polling and a
+  BFF-relayed download; the borrower-vault uploads grid (M10) shares
+  the panel.
+
+## Loan search
+
+![Search](images/officer-search.png)
+
+Exact-match search over the blind index — first/last name, SSN, phone,
+email, property address, general loan fields. Search terms travel in
+the POST body and never appear in URLs, history, or logs (the page
+says so on-screen, as the shot shows).
+
+## Administration
+
+![Admin](images/officer-admin.png)
+
+Users, groups (+ membership), borrower invites (one-time accept URLs),
+tenant audit (filterable hash-chained events), and the retention
+report. GraphQL reads per ADR-0011 (depth ≤ 8, cost ≤ 300 enforced),
+REST mutations. TenantAdmin actions are gated server-side; officers
+see the read-only surface shown above.
+
+## Screenshots
+
+All shots come from the isolated `lolashots` compose project
+(`docker-compose.e2e.yml` + `tools/wiki-shots/`) — fresh control.db,
+tenant files, and OpenBao tokens that never touch the dev data plane.
+Borrowers are unmistakably synthetic (`Demo`/`Test`/`Sample` names,
+`000`-area SSNs, `example.test` mail).

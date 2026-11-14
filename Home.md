@@ -7,8 +7,8 @@ encryption, OpenIddict identity, and secured egress to MPEx
 (pricing/eligibility — PII-free), Zara (fee engine — PII-free), and
 ISPPr (document packages).
 
-Backend: C# / .NET 10, ASP.NET Core, Dapper + DbUp (no EF). Web clients:
-Next.js App Router + TypeScript (scaffolded in a later milestone).
+Backend: C# / .NET 10, ASP.NET Core, Dapper + DbUp (no EF). Web: Next.js App Router + TypeScript officer console (M11) — OIDC
+PKCE login, server-side token custody via a BFF, GitHub-dark theme.
 
 ## What's shipped
 
@@ -24,6 +24,7 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
 | M8 | Fees — Zara adapter behind `IFeeService`, LE-section itemized fees, audited variant-scoped overrides, FHA-vs-conventional comparison batches | Done |
 | M9 | Documents — ISPPr adapter behind `IDocumentService`, per-tenant vendor provisioning, manifest-bounded payloads, doc outbox + registry, presigned-URL downloads, template republish, erasure key-revoke | Done |
 | M10 | Document vault — streamed multipart uploads, magic-byte allowlist, chunked AEAD seal, per-tenant MinIO buckets, ClamAV quarantine→clean worker, signed capability downloads | Done |
+| M11 | Officer console — PKCE + sealed-session BFF, pipeline with TRID countdown, tabbed 1003 workspace with audited reveal, closing costs & docs, blind-index search, admin surfaces | Done |
 
 ## Wiki pages
 
@@ -43,6 +44,8 @@ Next.js App Router + TypeScript (scaffolded in a later milestone).
   capability-download pipeline, cipher + seams, lifecycle
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
+- [[Officer Console]] — PKCE+BFF auth, pipeline, tabbed 1003 workspace,
+  closing costs & docs, blind search, admin — with screenshots
 
 ## Key docs (in repo)
 
