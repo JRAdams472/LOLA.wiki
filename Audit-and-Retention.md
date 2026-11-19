@@ -1,4 +1,4 @@
-# Audit &amp; Retention (M6)
+# Audit &amp; Retention (M6, M15)
 
 LOLA's data-hygiene backbone: who touched which PII, proof nobody
 tampered with that record, a canonical map of where personal data can
@@ -21,6 +21,40 @@ verify with `GET /api/tenants/{id}/applications/audit/verify`
 (staff-only): it recomputes every hash and reports `ok` plus the first
 broken seq on tamper. A flipped row breaks at its seq; a deleted or
 inserted row breaks the link after it.
+
+## Mutation event log &amp; conditions (M15)
+
+A second append-only, hash-chained table — `loan_events` — records
+*what changed*, not just *who looked*. Every mutation writer emits a
+typed event inside the **same** `BEGIN IMMEDIATE` transaction as the
+change itself, so a failed PATCH rolls its event rows back with it:
+no mutation without an event, no event without its mutation.
+
+Kinds: `field_change` (draft PATCH diffs, computed against the doc
+revealed inside the tx), `override` (fee set/clear), `transition`
+(pipeline steps), `reveal` (per PII class — never values), and
+`condition_opened`/`condition_closed`/`condition_waived`/
+`condition_reopened`.
+
+**Encoding:** PII-class before/after values are stored as `idx:`
+blind-index HMAC tokens — the log can show "the value changed" without ever
+holding plaintext. Non-PII fields may store plaintext. `field_class`
+records the PII class name. A scan test proves raw PII never appears
+in `before_val`/`after_val`.
+
+**Read surface (staff-only):**
+
+- `GET …/applications/{appId}/events` — the per-application spine
+- `GET /api/tenants/{id}/events/verify` — recompute the whole chain;
+  `ok` or `firstBrokenSeq` (tamper a row → that seq is reported)
+
+**Conditions:** `conditions` tracks items opened by staff (`manual`)
+or auto-derivation (`auto:<source>`). State machine: `open → closed`
+(reason required), `open → waived` (waiver reason required — waived is
+terminal), `closed → open` (reopen). Every transition writes both the
+audit spine and its `condition_*` event. Borrowers see a stripped
+projection — kind/title/state/blocking/dates only; internal `detail`,
+linkage, actor, and staff reasons never reach the wire.
 
 ## Audited reveal
 

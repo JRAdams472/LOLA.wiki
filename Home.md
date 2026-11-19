@@ -28,6 +28,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M12 | Borrower portal — invite acceptance, bounded sessions, borrower-safe read plane, MISMO intake wizard with masked-confirm resume, status tracker, vault uploads + disclosure downloads | Done |
 | M13 | Vendor adapter seam — per-kind egress allowlist + reflection firewall, `IVendorAdapter` stub (credit/VOE/VOI/flood/fraud/AUS), OpenBao-KV creds per call, outbox order lifecycle with webhook + poll completion, Steps-tab read surface | Done |
 | M14 | Hardening, UAT & close-out — STRIDE threat model, CI dep-vuln gates, DR runbook sections, live drills (backup/restore, crypto-shred, retention, seal/unseal), full UAT matrix, PII-in-logs audit, wiki refresh | Done |
+| M15 | Mutation event log + conditions — append-only hash-chained `loan_events` (same-tx as the mutation, blind-index tokens for PII), `GET …/events` + `…/events/verify`, `conditions` lifecycle with reasons + borrower projection | Done |
 
 ## Wiki pages
 
