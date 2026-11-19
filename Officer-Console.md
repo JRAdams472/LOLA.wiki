@@ -55,6 +55,23 @@ enums, and PII classes never drift from the domain catalog.
 - Steps and Audit tabs are lazy per-tab queries, so a reveal's audit
   event is always fresh.
 
+### Steps — vendor orders
+
+![Steps tab — vendor orders](images/officer-steps-vendor.png)
+
+The Steps tab leads with the **Vendor orders** table (M13): one row
+per ordered verification service — credit, VOE, VOI, flood, fraud,
+AUS — with kind, adapter, live status chip (`ordered` → `submitted`
+→ `completed`/`failed`), a normalized one-line summary per kind, and
+ordered/completed timestamps. Raw vendor result documents never
+cross the read surface — the summary is all that leaves the
+`vault:`-encrypted row. The pipeline events list below carries the
+same lifecycle as `Credit ordered` / `webhook:fraud completed` step
+events, attributed to the channel actor (officer id or
+`webhook:<kind>`). Borrowers get `null` from the `vendorOrders`
+resolver and 403 on the REST reads — vendor vocabulary never reaches
+the portal.
+
 ## Closing Costs & Docs
 
 ![Closing](images/officer-closing.png)

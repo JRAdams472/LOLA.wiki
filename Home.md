@@ -26,6 +26,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M10 | Document vault — streamed multipart uploads, magic-byte allowlist, chunked AEAD seal, per-tenant MinIO buckets, ClamAV quarantine→clean worker, signed capability downloads | Done |
 | M11 | Officer console — PKCE + sealed-session BFF, pipeline with TRID countdown, tabbed 1003 workspace with audited reveal, closing costs & docs, blind-index search, admin surfaces | Done |
 | M12 | Borrower portal — invite acceptance, bounded sessions, borrower-safe read plane, MISMO intake wizard with masked-confirm resume, status tracker, vault uploads + disclosure downloads | Done |
+| M13 | Vendor adapter seam — per-kind egress allowlist + reflection firewall, `IVendorAdapter` stub (credit/VOE/VOI/flood/fraud/AUS), OpenBao-KV creds per call, outbox order lifecycle with webhook + poll completion, Steps-tab read surface | Done |
 
 ## Wiki pages
 
@@ -45,6 +46,9 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
   capability-download pipeline, cipher + seams, lifecycle
 - [[Audit and Retention]] — hash-chained audit, audited reveal, PII
   data-map, Reg B retention gate, residual lifecycle
+- [[Vendor Seam]] — `IVendorAdapter` port, per-kind egress allowlist,
+  OpenBao-KV creds, outbox order lifecycle, signed-webhook + poll
+  completion channels
 - [[Officer Console]] — PKCE+BFF auth, pipeline, tabbed 1003 workspace,
   closing costs & docs, blind search, admin — with screenshots
 - [[Borrower Portal]] — invite acceptance, bounded sessions,
