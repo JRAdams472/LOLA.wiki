@@ -27,6 +27,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M11 | Officer console — PKCE + sealed-session BFF, pipeline with TRID countdown, tabbed 1003 workspace with audited reveal, closing costs & docs, blind-index search, admin surfaces | Done |
 | M12 | Borrower portal — invite acceptance, bounded sessions, borrower-safe read plane, MISMO intake wizard with masked-confirm resume, status tracker, vault uploads + disclosure downloads | Done |
 | M13 | Vendor adapter seam — per-kind egress allowlist + reflection firewall, `IVendorAdapter` stub (credit/VOE/VOI/flood/fraud/AUS), OpenBao-KV creds per call, outbox order lifecycle with webhook + poll completion, Steps-tab read surface | Done |
+| M14 | Hardening, UAT & close-out — STRIDE threat model, CI dep-vuln gates, DR runbook sections, live drills (backup/restore, crypto-shred, retention, seal/unseal), full UAT matrix, PII-in-logs audit, wiki refresh | Done |
 
 ## Wiki pages
 
@@ -54,6 +55,12 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 - [[Borrower Portal]] — invite acceptance, bounded sessions,
   borrower-safe read plane, intake wizard, vault uploads + downloads —
   with screenshots
+- [[Threat Model]] — STRIDE over all five PII flow stages, mitigations,
+  residual-risk register
+- [[Operations Runbooks]] — index of the drill-tested runbooks
+  (OpenBao DR, data plane, identity) + executed-drill summary
+- [[Close-Out]] — M14 UAT matrix results, PII-in-logs audit, drills,
+  hardening gates, follow-up tickets
 
 ## Key docs (in repo)
 
@@ -63,6 +70,10 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 - `docs/identity-runbook.md` — OIDC clients, provisioning, invite ops
 - `docs/data-plane-runbook.md` — tenant-file ACLs, WAL concurrency,
   backup/restore + erasure ops
+- `docs/threat-model.md` — STRIDE per PII flow stage, mitigations,
+  residual risks
+- `docs/uat-matrix.md` — every milestone acceptance bullet re-verified
+  live
 - `AGENTS.md` — invariants, coverage policy, workflow rules
 
 ## Verification
