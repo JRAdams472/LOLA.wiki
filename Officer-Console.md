@@ -88,6 +88,15 @@ Three columns on one surface:
   codes, e.g. `le-package`) with completed-status polling and a
   BFF-relayed download; the borrower-vault uploads grid (M10) shares
   the panel.
+- **Classification intel (M18)** — each vault row carries the rule
+  classifier's read: detected kind + confidence chip (e.g.
+  `read as w2 · 100%`), finding chips for `expired_doc` /
+  `kind_mismatch` / `unreadable` / `missing_field`, and the extracted
+  *field names* (`employer_name`, `wages`, …) — never the values,
+  which stay sealed in `vault:`-encrypted `classification_json`.
+  Findings auto-open/close conditions (M15), so a stale statement
+  flags `expired_doc` and lands on the Queue as a blocking
+  replace-doc task without an officer touching anything.
 
 ## Loan search
 

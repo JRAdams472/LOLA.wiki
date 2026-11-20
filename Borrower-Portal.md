@@ -73,6 +73,14 @@ enums, required flags, and PII classes can't drift.
   path, so the page polls while anything is "Checking…" and surfaces
   friendly chips: Received / Checking… / "We couldn't accept this
   file" with a Try again action.
+- **What we need** — open conditions render in borrower language
+  ("Please send a new copy — it looks out of date.") with a
+  `Needed from you` chip for blocking asks and `In review` for
+  items the officer is handling. Classifier-driven conditions
+  (expired docs, kind mismatches, unreadable uploads) land here
+  automatically via the M18 auto-condition pipeline — the borrower
+  never sees internal condition kinds, actor names, or extracted
+  field data.
 - **Downloads** — uploads and officer-generated disclosure packages
   link to the audited `/download` routes; the BFF relays the 302 so
   the browser lands on an expiring capability URL (vault stub-signer
