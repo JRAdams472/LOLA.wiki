@@ -83,3 +83,35 @@ payloads by contract test.
 stub in push mode: after each submit it POSTs a correctly-signed
 completion at our own ingress, so e2e exercises the real HMAC path
 without a vendor. Unset means poll mode (the default).
+
+## Validation feedback ingress (M17)
+
+Downstream validators push structured findings back through
+`POST /api/vendor-webhooks/{source}/validation` — `{source}` is a
+whitelist (`mpex`|`isppr`), not a `VendorKind`: unknown tokens 404
+before the body is read. The signed-ingress discipline is identical to
+order callbacks (`X-Vendor-Signature` HMAC over raw bytes, per-tenant
+secret, 64 KiB stream bound, `vendor-webhook` rate policy); the
+difference is credential lookup — sources bind at
+`lola-kv/vendors/{tenant}/{source}` via
+`IVendorCredentialSource.ForSourceAsync`, the same KV layout as kind
+bindings.
+
+The `ValidationFeedback` contract is payload-minimal (references and
+enum tokens only — the source already holds the data it reports on)
+and the reflection firewall proves it member-for-member. Receipts
+dedupe on `(source, feedback_id)` in the tenant-side `vendor_feedback`
+ledger (`INSERT OR IGNORE` — the ledger write decides under
+concurrency); a replay answers `200 {"status":"duplicate"}` with no
+second domain write.
+
+Findings map into the domain loop: `cleared` auto-closes its linked
+open condition; `data_error`/`missing_field`/`exception` open
+`data_validation` conditions linked back to the receipt
+(`linked_entity = vendor_feedback`); `exception` or `error` severity
+blocks and derives a high-priority `validation_exception` task on the
+M16 queue (skill by source — mpex→underwriting, isppr→processing);
+advisory `info`/`warning` stays non-blocking. Every accepted receipt
+lands `validation_received` on the tenant audit spine and the
+hash-chained `loan_events` — every condition transition likewise.
+Sibling teams implement against `docs/vendor-feedback-contract.md`.

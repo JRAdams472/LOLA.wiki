@@ -30,6 +30,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M14 | Hardening, UAT & close-out — STRIDE threat model, CI dep-vuln gates, DR runbook sections, live drills (backup/restore, crypto-shred, retention, seal/unseal), full UAT matrix, PII-in-logs audit, wiki refresh | Done |
 | M15 | Mutation event log + conditions — append-only hash-chained `loan_events` (same-tx as the mutation, blind-index tokens for PII), `GET …/events` + `…/events/verify`, `conditions` lifecycle with reasons + borrower projection | Done |
 | M16 | Task engine + Next-Best-Task queue — PII-free control-plane `tasks`, tenant-side evaluator (conditions, steps, TRID, stale drafts), ranked REST/GraphQL queue, audited claim/complete, officer-console Queue page with do-next flow | Done |
+| M17 | Validation feedback loop — signed `…/{source}/validation` ingress for MPEx/ISPPr, `vendor_feedback` dedupe ledger, findings→conditions (`cleared` auto-closes; `exception` opens + ranks a `validation_exception` queue task), events + audit on every receipt | Done |
 
 ## Wiki pages
 
@@ -51,7 +52,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
   data-map, Reg B retention gate, residual lifecycle
 - [[Vendor Seam]] — `IVendorAdapter` port, per-kind egress allowlist,
   OpenBao-KV creds, outbox order lifecycle, signed-webhook + poll
-  completion channels
+  completion channels, signed validation-feedback ingress
 - [[Officer Console]] — PKCE+BFF auth, pipeline, tabbed 1003 workspace,
   closing costs & docs, blind search, admin — with screenshots
 - [[Borrower Portal]] — invite acceptance, bounded sessions,
@@ -76,6 +77,8 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
   residual risks
 - `docs/uat-matrix.md` — every milestone acceptance bullet re-verified
   live
+- `docs/vendor-feedback-contract.md` — the MPEx/ISPPr signed-webhook
+  contract (envelope, finding kinds, dedupe, error codes)
 - `AGENTS.md` — invariants, coverage policy, workflow rules
 
 ## Verification
