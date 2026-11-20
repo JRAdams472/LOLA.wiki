@@ -31,7 +31,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M15 | Mutation event log + conditions — append-only hash-chained `loan_events` (same-tx as the mutation, blind-index tokens for PII), `GET …/events` + `…/events/verify`, `conditions` lifecycle with reasons + borrower projection | Done |
 | M16 | Task engine + Next-Best-Task queue — PII-free control-plane `tasks`, tenant-side evaluator (conditions, steps, TRID, stale drafts), ranked REST/GraphQL queue, audited claim/complete, officer-console Queue page with do-next flow | Done |
 | M17 | Validation feedback loop — signed `…/{source}/validation` ingress for MPEx/ISPPr, `vendor_feedback` dedupe ledger, findings→conditions (`cleared` auto-closes; `exception` opens + ranks a `validation_exception` queue task), events + audit on every receipt | Done |
-| M18 | Document intelligence + auto-conditions — `IDocClassifier` seam (rule/stub via `DOC_CLASSIFIER`), classify in the scan drain after Clean verdict (2 MiB bounded head, plaintext never durable), `vault:`-encrypted `classification_json`, findings→auto-conditions (match closes `doc_required`; expired/mismatch/unreadable open blocking replace-doc; `distance_check` review), officer intel chips + borrower "What we need" | In progress |
+| M18 | Document intelligence + auto-conditions — `IDocClassifier` seam (rule/stub via `DOC_CLASSIFIER`), classify in the scan drain after Clean verdict (2 MiB bounded head, plaintext never durable), `vault:`-encrypted `classification_json`, findings→auto-conditions (match closes `doc_required`; expired/mismatch/unreadable open blocking replace-doc; `distance_check` review), officer intel chips + borrower "What we need" | Done |
 
 ## Wiki pages
 
