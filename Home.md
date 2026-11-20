@@ -29,6 +29,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M13 | Vendor adapter seam — per-kind egress allowlist + reflection firewall, `IVendorAdapter` stub (credit/VOE/VOI/flood/fraud/AUS), OpenBao-KV creds per call, outbox order lifecycle with webhook + poll completion, Steps-tab read surface | Done |
 | M14 | Hardening, UAT & close-out — STRIDE threat model, CI dep-vuln gates, DR runbook sections, live drills (backup/restore, crypto-shred, retention, seal/unseal), full UAT matrix, PII-in-logs audit, wiki refresh | Done |
 | M15 | Mutation event log + conditions — append-only hash-chained `loan_events` (same-tx as the mutation, blind-index tokens for PII), `GET …/events` + `…/events/verify`, `conditions` lifecycle with reasons + borrower projection | Done |
+| M16 | Task engine + Next-Best-Task queue — PII-free control-plane `tasks`, tenant-side evaluator (conditions, steps, TRID, stale drafts), ranked REST/GraphQL queue, audited claim/complete, officer-console Queue page with do-next flow | Done |
 
 ## Wiki pages
 

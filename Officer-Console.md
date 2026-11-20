@@ -98,6 +98,30 @@ email, property address, general loan fields. Search terms travel in
 the POST body and never appear in URLs, history, or logs (the page
 says so on-screen, as the shot shows).
 
+## Queue — next-best-task
+
+![Queue](images/officer-queue.png)
+
+The task engine's unified ranked list (M16). A PII-free `tasks` table
+in the control plane carries work items the evaluator derives from
+tenant state — open+blocking conditions, failed/referred steps, TRID
+clock proximity, and drafts stale over a week — so the queue itself is
+an egress boundary: refs and generated titles only, never document
+fields or borrower attributes.
+
+- **Ranked** priority → due → seq; urgent TRID deadlines float to the
+  top automatically as the window closes.
+- **Next best task** strip + **Do next** claims the top item and lands
+  on its loan workspace.
+- **Claim / Complete** move `open → claimed → done` — audited
+  transitions on the control-plane hash chain; a task claimed by
+  another officer conflicts (409).
+- **Filters** narrow by skill tag (processing / underwriting / closing)
+  or to tasks the officer already claimed.
+- Reads refresh the evaluator lazily — no background worker; tasks
+  resolve automatically when their source clears (condition waived,
+  step completed, app decisioned).
+
 ## Administration
 
 ![Admin](images/officer-admin.png)
