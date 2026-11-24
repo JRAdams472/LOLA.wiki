@@ -72,6 +72,11 @@ only — and writes a `reveal` event to the hash-chained audit log
 - **Invites:** 256-bit RNG tokens; only the SHA-256 hash is stored.
 - **Erasure:** crypto-shredding — destroy the tenant's transit key +
   DEK, then the file; retention rules gate the schedule.
+- **Session custody:** the browser never holds token material — an
+  opaque `__Host-` handle maps to a control-plane `bff_sessions` row
+  (access/refresh tokens as transit ciphertext). Resolution is
+  namespace-pinned per BFF client, `auth_version`-revalidated live,
+  and fail-closed (MPE-289/290).
 
 ## Hardening gates
 

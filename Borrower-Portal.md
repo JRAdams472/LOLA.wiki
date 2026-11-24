@@ -2,20 +2,23 @@
 
 M12 shipped the borrower-facing portal (`clients/portal`): a second
 Next.js App Router app on the same server-side token custody as the
-officer console, hardened for a public surface. Borrowers never see
+officer console — an opaque handle backed by the API's `bff_sessions`
+store — hardened for a public surface. Borrowers never see
 internal workflow vocabulary — their entire application view is one
 borrower-safe GraphQL projection.
 
 ## Authentication — PKCE + BFF, session bounds
 
 - Authorization-code + PKCE login against the API's OpenIddict server
-  (`lola-borrower-portal` client, `localhost:3300/callback`); tokens
-  sealed into an httpOnly `lola_portal` JWE cookie, `/bff/[...path]`
-  proxies API calls with the bearer attached server-side.
+  (`lola-borrower-portal` client, `localhost:3300/callback`); the
+  browser gets an opaque `lola_portal` `__Host-` handle while tokens
+  stay in the API's `bff_sessions` store (transit ciphertext).
+  `/bff/[...path]` proxies API calls with the bearer attached
+  server-side after a `/bff-sessions/resolve`.
 - **Idle + absolute session bounds**: a 30-minute sliding idle window
   (`PORTAL_SESSION_IDLE_MIN`) under a 4-hour absolute cap
   (`PORTAL_SESSION_MAX_H`) that refresh rotation cannot extend —
-  enforced inside the sealed claims, not by the client.
+  enforced on the stored session row, not by the client.
 - Invite acceptance is the only unauthenticated call: officers issue
   72-hour single-use invites (`/api/admin/tenants/{id}/invites`), the
   link lands on `/invites/accept`, and the token is stored SHA-256
@@ -91,6 +94,6 @@ enums, required flags, and PII classes can't drift.
 
 ## Session expiry proof
 
-The idle window is enforced by the sealed session, not the browser —
+The idle window is enforced by the stored session row, not the browser —
 `e2e/session.spec.ts` runs a second portal instance with a 3-second
 idle bound and asserts a real 401 once the window passes.

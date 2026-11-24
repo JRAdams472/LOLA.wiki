@@ -24,7 +24,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M8 | Fees — Zara adapter behind `IFeeService`, LE-section itemized fees, audited variant-scoped overrides, FHA-vs-conventional comparison batches | Done |
 | M9 | Documents — ISPPr adapter behind `IDocumentService`, per-tenant vendor provisioning, manifest-bounded payloads, doc outbox + registry, presigned-URL downloads, template republish, erasure key-revoke | Done |
 | M10 | Document vault — streamed multipart uploads, magic-byte allowlist, chunked AEAD seal, per-tenant MinIO buckets, ClamAV quarantine→clean worker, signed capability downloads | Done |
-| M11 | Officer console — PKCE + sealed-session BFF, pipeline with TRID countdown, tabbed 1003 workspace with audited reveal, closing costs & docs, blind-index search, admin surfaces | Done |
+| M11 | Officer console — PKCE + opaque-handle BFF custody, pipeline with TRID countdown, tabbed 1003 workspace with audited reveal, closing costs & docs, blind-index search, admin surfaces | Done |
 | M12 | Borrower portal — invite acceptance, bounded sessions, borrower-safe read plane, MISMO intake wizard with masked-confirm resume, status tracker, vault uploads + disclosure downloads | Done |
 | M13 | Vendor adapter seam — per-kind egress allowlist + reflection firewall, `IVendorAdapter` stub (credit/VOE/VOI/flood/fraud/AUS), OpenBao-KV creds per call, outbox order lifecycle with webhook + poll completion, Steps-tab read surface | Done |
 | M14 | Hardening, UAT & close-out — STRIDE threat model, CI dep-vuln gates, DR runbook sections, live drills (backup/restore, crypto-shred, retention, seal/unseal), full UAT matrix, PII-in-logs audit, wiki refresh | Done |
@@ -32,6 +32,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M16 | Task engine + Next-Best-Task queue — PII-free control-plane `tasks`, tenant-side evaluator (conditions, steps, TRID, stale drafts), ranked REST/GraphQL queue, audited claim/complete, officer-console Queue page with do-next flow | Done |
 | M17 | Validation feedback loop — signed `…/{source}/validation` ingress for MPEx/ISPPr, `vendor_feedback` dedupe ledger, findings→conditions (`cleared` auto-closes; `exception` opens + ranks a `validation_exception` queue task), events + audit on every receipt | Done |
 | M18 | Document intelligence + auto-conditions — `IDocClassifier` seam (rule/stub via `DOC_CLASSIFIER`), classify in the scan drain after Clean verdict (2 MiB bounded head, plaintext never durable), `vault:`-encrypted `classification_json`, findings→auto-conditions (match closes `doc_required`; expired/mismatch/unreadable open blocking replace-doc; `distance_check` review), officer intel chips + borrower "What we need" | Done |
+| Sec-remediation (MPE-270) | 10-phase plan from the `62f5516` review — fleet/tenant authority split, operation permissions on both ingress paths, bound invites + atomic accept, scoped queries + narrowed partner DTOs, audited access changes, `auth_version` privilege revalidation + bounded session revocation, control-plane encryption incl. keyed DbUp migrations + keyed recovery, production-profile separation, BFF token custody → opaque `__Host-` handles over API-side `bff_sessions` | Phases 1–9 done; release gate (phase 10) in flight |
 
 ## Wiki pages
 

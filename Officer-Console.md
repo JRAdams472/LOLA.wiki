@@ -10,12 +10,15 @@ MPEx, Zara, ISPPr, or MinIO directly.
 
 - Authorization-code + PKCE login against the API's OpenIddict server
   (`lola-officer-console` client, `localhost:3200/callback`).
-- Tokens live server-side only: the app seals them into an httpOnly
-  JWE session cookie; a `/bff/[...path]` route proxies API calls and
-  attaches the bearer token itself. Download 302s (presigned
+- Tokens live server-side only (MPE-289/290): the browser holds an
+  opaque `__Host-` handle; access/refresh tokens sit in the API's
+  control-plane `bff_sessions` store as transit ciphertext. A
+  `/bff/[...path]` route resolves the handle through `/bff-sessions`
+  and attaches the bearer itself. Download 302s (presigned
   capability URLs) are surfaced to the browser, not followed.
-- Refresh rotation is deduplicated server-side; `lola.auth` on the IdP
-  side is `Secure`/`Lax`/`HttpOnly`.
+- Refresh rotation runs in the API (per-handle single-flight +
+  compare-and-swap) and revalidates `auth_version` on every resolve;
+  `lola.auth` on the IdP side is `Secure`/`Lax`/`HttpOnly`.
 - Post-login `next`/`returnUrl` values are sanitized — only local
   paths, and `\\` variants that WHATWG normalizes to `//host` are
   rejected. BFF path segments reject `.`/`..`, backslashes, and
