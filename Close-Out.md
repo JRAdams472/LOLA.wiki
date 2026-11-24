@@ -54,6 +54,20 @@ milestone close).
 - **MPE-215** — dev-only npm transitive advisories (jest/eslint
   `glob`/`minimatch`)
 
+## Security remediation (MPE-270)
+
+A 10-phase plan from the `62f5516` security review, phased on the
+parent ticket — fleet/tenant authority split, operation permissions on
+REST + GraphQL, bound invites, scoped partner queries, audited access
+changes, `auth_version` privilege revalidation, control-plane
+encryption with keyed DbUp migrations, production-profile boot
+validation, and BFF token custody moved server-side (opaque
+`__Host-` handles → `bff_sessions` transit ciphertext). Phases 1–9
+merged over MPE-271…MPE-290; phase 10 (MPE-279) runs the combined
+permission-matrix re-run, invariant evidence map, recovery rehearsal
+(migrate → snapshot → rekey → restore → wrong/absent-key denial),
+docs/wiki refresh, and the final OWASP + ADR-drift gate on MPE-270.
+
 ## Close-out tickets (planned per megaplan)
 
 - **ISPPr** project — e-signature / ESIGN e-consent
