@@ -45,9 +45,12 @@ enums, and PII classes never drift from the domain catalog.
 - **Masked by default** — PII-class fields render `•••xxxx`; masked
   inputs stay writable via a replace affordance that never round-trips
   mask text.
-- **Audited reveal** — staff get a reveal affordance; the reason is
-  required and lands verbatim on the hash-chained audit log, the
-  unmasked doc swaps in with a persistent banner until re-mask:
+- **Audited reveal** — staff get a reveal affordance; a validated
+  reason **code** is required (`reveal.borrower_request`,
+  `reveal.underwriting_review`, or `reveal.compliance_audit`) and lands
+  on the hash-chained audit log. Free-text reasons are deliberately not
+  accepted — prose was a PII-injection channel into the tamper-evident
+  log. The unmasked doc swaps in with a persistent banner until re-mask:
 
 ![Audited reveal](images/officer-revealed.png)
 

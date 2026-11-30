@@ -56,8 +56,9 @@ plaintext vs masked (absence of a `role_visibility` row = masked):
 Masking is applied through the shared `InvokeMaskedAsync` seam on every
 admin route, so REST and GraphQL produce byte-identical masking. When
 plaintext is genuinely required, `POST …/applications/{id}/reveal`
-with a reason returns the unmasked document to TenantAdmin/LoanOfficer
-only — and writes a `reveal` event to the hash-chained audit log
+with a validated reason code returns the unmasked document to
+TenantAdmin/LoanOfficer only — and writes a `reveal` event carrying
+that code, never free-text prose, to the hash-chained audit log
 (see [[Audit and Retention]]).
 
 ## Cryptography

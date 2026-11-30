@@ -60,10 +60,13 @@ linkage, actor, and staff reasons never reach the wire.
 
 Reads are masked-by-default (ADR-0008). When an officer genuinely needs
 a masked field, `POST /api/tenants/{id}/applications/{appId}/reveal`
-with `{reason}` returns the unmasked document — only for TenantAdmin
-and LoanOfficer (borrowers get 403) — and writes a `reveal` audit
-event with actor, field classes, and the reason. The normal GET never
-returns the plaintext.
+with a validated reason code returns the unmasked document — only for
+TenantAdmin and LoanOfficer (borrowers get 403) — and writes a `reveal`
+audit event with actor, field classes, and the code. MPE-274 replaced
+free-text reasons with the controlled vocabulary
+`reveal.borrower_request` / `reveal.underwriting_review` /
+`reveal.compliance_audit` so prose cannot inject PII into the
+append-only log. The normal GET never returns the plaintext.
 
 Access review surfaces for auditors:
 
