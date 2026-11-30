@@ -33,7 +33,8 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M17 | Validation feedback loop — signed `…/{source}/validation` ingress for MPEx/ISPPr, `vendor_feedback` dedupe ledger, findings→conditions (`cleared` auto-closes; `exception` opens + ranks a `validation_exception` queue task), events + audit on every receipt | Done |
 | M18 | Document intelligence + auto-conditions — `IDocClassifier` seam (rule/stub via `DOC_CLASSIFIER`), classify in the scan drain after Clean verdict (2 MiB bounded head, plaintext never durable), `vault:`-encrypted `classification_json`, findings→auto-conditions (match closes `doc_required`; expired/mismatch/unreadable open blocking replace-doc; `distance_check` review), officer intel chips + borrower "What we need" | Done |
 | M19 | TPO partner channel — TenantAdmin partner invites with org attribution, per-application Broker/Realtor links, linked-only SQL scope, masked metadata projection, own-uploads-only vault reads, partner portal, minimal-payload ISPPr pre-approval letters, external-actor audit/event attribution | Done |
-| Sec-remediation (MPE-270) | 10-phase plan from the `62f5516` review — fleet/tenant authority split, operation permissions on both ingress paths, bound invites + atomic accept, scoped queries + narrowed partner DTOs, audited access changes, `auth_version` privilege revalidation + bounded session revocation, control-plane encryption incl. keyed DbUp migrations + keyed recovery, production-profile separation, BFF token custody → opaque `__Host-` handles over API-side `bff_sessions` | Phases 1–9 done; release gate (phase 10) in flight |
+| M20 | Phase-2 hardening, UAT & close-out — threat-model delta for M15–M19 surfaces, drill re-runs on a Phase-2 tenant, UAT matrix extension through M19, extended PII-in-logs/event audit, partner deny matrix, wiki verification, program gate + close-out tickets | Done |
+| Sec-remediation (MPE-270) | 10-phase plan from the `62f5516` review — fleet/tenant authority split, operation permissions on both ingress paths, bound invites + atomic accept, scoped queries + narrowed partner DTOs, audited access changes, `auth_version` privilege revalidation + bounded session revocation, control-plane encryption incl. keyed DbUp migrations + keyed recovery, production-profile separation, BFF token custody → opaque `__Host-` handles over API-side `bff_sessions` | Done — all 10 phases incl. the MPE-279 release/recovery gate |
 
 ## Wiki pages
 
@@ -78,6 +79,10 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 - `docs/identity-runbook.md` — OIDC clients, provisioning, invite ops
 - `docs/data-plane-runbook.md` — tenant-file ACLs, WAL concurrency,
   backup/restore + erasure ops
+- `docs/control-plane-encryption-runbook.md` — keyed control-plane
+  migration, snapshot/rekey/restore, and recovery operations
+- `docs/deployment-runbook.md` — production-profile boot validation,
+  secrets, TLS/proxy assumptions, and failure-mode rollout checks
 - `docs/threat-model.md` — STRIDE per PII flow stage, mitigations,
   residual risks
 - `docs/uat-matrix.md` — every milestone acceptance bullet re-verified
@@ -89,6 +94,6 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 ## Verification
 
 ```bash
-dotnet format --verify-no-changes && dotnet build && dotnet test
+node tools/verify.mjs       # full pre-push gate: ADR/format/build/tests/web
 docker compose up --build   # openbao + seq + jaeger + minio + clamav
 ```

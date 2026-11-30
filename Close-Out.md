@@ -1,7 +1,7 @@
-# Close-Out — UAT & Hardening (M14)
+# Close-Out — UAT & Hardening
 
-The megaplan's final milestone: prove the security posture end-to-end,
-re-verify every milestone, and close out cleanly.
+M14 proved the original megaplan security posture end-to-end. M20 later
+re-ran the same close-out discipline across the M15–M19 operating layer.
 
 ## UAT matrix
 
@@ -62,15 +62,39 @@ REST + GraphQL, bound invites, scoped partner queries, audited access
 changes, `auth_version` privilege revalidation, control-plane
 encryption with keyed DbUp migrations, production-profile boot
 validation, and BFF token custody moved server-side (opaque
-`__Host-` handles → `bff_sessions` transit ciphertext). Phases 1–9
-merged over MPE-271…MPE-290; phase 10 (MPE-279) runs the combined
+`__Host-` handles → `bff_sessions` transit ciphertext). All ten phases
+merged over MPE-271…MPE-290; phase 10 (MPE-279) completed the combined
 permission-matrix re-run, invariant evidence map, recovery rehearsal
 (migrate → snapshot → rekey → restore → wrong/absent-key denial),
 docs/wiki refresh, and the final OWASP + ADR-drift gate on MPE-270.
 
-## Close-out tickets (planned per megaplan)
+## Phase-2 close-out (M20)
 
-- **ISPPr** project — e-signature / ESIGN e-consent
-- **MPEx** project — contract tests
-- **LOLA** project — real vendor selection (replaces stub adapters)
-- **LOLA** project — custom workflow-orchestration UI
+M20 re-verified the M15–M19 operating layer rather than adding feature
+surface. The threat model gained a Phase-2 STRIDE delta for the mutation
+log, PII-free task queue, validation ingress, document intelligence, and
+TPO roles. Backup/restore, retention, crypto-shred, and seal/unseal drills
+ran against a tenant carrying the Phase-2 tables. `docs/uat-matrix.md`
+extends row-by-row evidence through M19, including the extended
+Seq/Jaeger/log audit and the partner-role deny matrix.
+
+Current verification headline at the M20 gate: **990 .NET tests** green,
+web unit/integration **301/301**, officer/vendor marquees green, portal
+borrower suite **6/6**, partner marquee **2/2**, zero PII marker hits in
+the extended observability sweep. The only documented coverage exception
+is the pre-existing portal partner area floor gap tracked as MPE-355.
+
+## Close-out tickets
+
+Planned megaplan leftovers are now ticketed:
+
+- **MPE-359** — ISPPr e-signature / ESIGN e-consent integration
+- **MPE-362** — MPEx cross-service contract tests for LOLA integration
+- **MPE-360** — LOLA production vendor selection and real adapter onboarding
+- **MPE-361** — LOLA custom workflow-orchestration UI
+- **MPE-357** — LOLA production self-hosted ML document classifier
+- **MPE-358** — LOLA cross-lender TPO federation
+
+Other M20 follow-ups: **MPE-352** production first-officer bootstrap,
+**MPE-355** portal partner coverage floor, plus pre-existing residuals
+MPE-225/231/232/238/215 tracked in Backlog.
