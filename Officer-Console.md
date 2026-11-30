@@ -101,6 +101,18 @@ Three columns on one surface:
   flags `expired_doc` and lands on the Queue as a blocking
   replace-doc task without an officer touching anything.
 
+### Partner links (M19)
+
+Officers and admins with `TenantStaff` can link an already-accepted
+Broker/Realtor user to one application through
+`PUT …/applications/{id}/partners/{userId}` and revoke with the matching
+DELETE. The link is row-scoped and immediate: it writes
+`partner_linked`/`partner_revoked` to audit + `loan_events`, and the
+partner's portal list changes on the next read. Partner invites
+themselves remain TenantAdmin-only; the console administration surface
+currently exposes users/groups while the link operation is API-level.
+See [[TPO Partners]].
+
 ## Loan search
 
 ![Search](images/officer-search.png)

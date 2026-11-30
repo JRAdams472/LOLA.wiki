@@ -92,6 +92,17 @@ enums, required flags, and PII classes can't drift.
 - Allowlist + magic-byte enforcement server-side (PDF/PNG/JPEG/TIFF/
   DOCX, 25 MiB streamed cap); friendly client copy for 413/415.
 
+## Partner area (M19)
+
+Broker and Realtor accounts use the same public portal shell but land on
+`/partner` instead of the borrower dashboard. That area is covered in
+[[TPO Partners]]: the linked-loan list is SQL-scoped server-side, detail
+reads are metadata-only, vault rows are own-uploads-only, and the only
+partner-triggerable generated document is the minimal-payload
+pre-approval letter.
+
+![Partner list](images/portal-partner-list.png)
+
 ## Session expiry proof
 
 The idle window is enforced by the stored session row, not the browser —

@@ -32,6 +32,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M16 | Task engine + Next-Best-Task queue — PII-free control-plane `tasks`, tenant-side evaluator (conditions, steps, TRID, stale drafts), ranked REST/GraphQL queue, audited claim/complete, officer-console Queue page with do-next flow | Done |
 | M17 | Validation feedback loop — signed `…/{source}/validation` ingress for MPEx/ISPPr, `vendor_feedback` dedupe ledger, findings→conditions (`cleared` auto-closes; `exception` opens + ranks a `validation_exception` queue task), events + audit on every receipt | Done |
 | M18 | Document intelligence + auto-conditions — `IDocClassifier` seam (rule/stub via `DOC_CLASSIFIER`), classify in the scan drain after Clean verdict (2 MiB bounded head, plaintext never durable), `vault:`-encrypted `classification_json`, findings→auto-conditions (match closes `doc_required`; expired/mismatch/unreadable open blocking replace-doc; `distance_check` review), officer intel chips + borrower "What we need" | Done |
+| M19 | TPO partner channel — TenantAdmin partner invites with org attribution, per-application Broker/Realtor links, linked-only SQL scope, masked metadata projection, own-uploads-only vault reads, partner portal, minimal-payload ISPPr pre-approval letters, external-actor audit/event attribution | Done |
 | Sec-remediation (MPE-270) | 10-phase plan from the `62f5516` review — fleet/tenant authority split, operation permissions on both ingress paths, bound invites + atomic accept, scoped queries + narrowed partner DTOs, audited access changes, `auth_version` privilege revalidation + bounded session revocation, control-plane encryption incl. keyed DbUp migrations + keyed recovery, production-profile separation, BFF token custody → opaque `__Host-` handles over API-side `bff_sessions` | Phases 1–9 done; release gate (phase 10) in flight |
 
 ## Wiki pages
@@ -60,6 +61,8 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 - [[Borrower Portal]] — invite acceptance, bounded sessions,
   borrower-safe read plane, intake wizard, vault uploads + downloads —
   with screenshots
+- [[TPO Partners]] — TenantAdmin invites, per-application Broker/Realtor
+  links, linked-only scoped access, minimal-payload pre-approval letters
 - [[Threat Model]] — STRIDE over all five PII flow stages, mitigations,
   residual-risk register
 - [[Operations Runbooks]] — index of the drill-tested runbooks
