@@ -102,7 +102,8 @@ Three columns on one surface:
   which stay sealed in `vault:`-encrypted `classification_json`.
   Findings auto-open/close conditions (M15), so a stale statement
   flags `expired_doc` and lands on the Queue as a blocking
-  replace-doc task without an officer touching anything.
+  replace-doc task without an officer touching anything. See
+  [[Document Intelligence]].
 
 ### Partner links (M19)
 
@@ -126,6 +127,8 @@ the POST body and never appear in URLs, history, or logs (the page
 says so on-screen, as the shot shows).
 
 ## Queue — next-best-task
+
+See [[Conditions and Tasks]] for the underlying event/condition/queue contract.
 
 ![Queue](images/officer-queue.png)
 

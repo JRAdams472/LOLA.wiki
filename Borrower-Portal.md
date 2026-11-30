@@ -83,7 +83,7 @@ enums, required flags, and PII classes can't drift.
   (expired docs, kind mismatches, unreadable uploads) land here
   automatically via the M18 auto-condition pipeline — the borrower
   never sees internal condition kinds, actor names, or extracted
-  field data.
+  field data. See [[Document Intelligence]] and [[Conditions and Tasks]].
 - **Downloads** — uploads and officer-generated disclosure packages
   link to the audited `/download` routes; the BFF relays the 302 so
   the browser lands on an expiring capability URL (vault stub-signer

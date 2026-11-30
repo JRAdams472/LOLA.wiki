@@ -57,6 +57,10 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 - [[Vendor Seam]] — `IVendorAdapter` port, per-kind egress allowlist,
   OpenBao-KV creds, outbox order lifecycle, signed-webhook + poll
   completion channels, signed validation-feedback ingress
+- [[Conditions and Tasks]] — mutation events, condition lifecycle,
+  PII-free next-best-work queue, validation-feedback loop
+- [[Document Intelligence]] — in-tenant classification, encrypted
+  extraction metadata, findings→conditions, officer/borrower surfaces
 - [[Officer Console]] — PKCE+BFF auth, pipeline, tabbed 1003 workspace,
   closing costs & docs, blind search, admin — with screenshots
 - [[Borrower Portal]] — invite acceptance, bounded sessions,
