@@ -35,6 +35,7 @@ PKCE login with server-side token custody via a BFF, GitHub-dark theme.
 | M19 | TPO partner channel — TenantAdmin partner invites with org attribution, per-application Broker/Realtor links, linked-only SQL scope, masked metadata projection, own-uploads-only vault reads, partner portal, minimal-payload ISPPr pre-approval letters, external-actor audit/event attribution | Done |
 | M20 | Phase-2 hardening, UAT & close-out — threat-model delta for M15–M19 surfaces, drill re-runs on a Phase-2 tenant, UAT matrix extension through M19, extended PII-in-logs/event audit, partner deny matrix, wiki verification, program gate + close-out tickets | Done |
 | Sec-remediation (MPE-270) | 10-phase plan from the `62f5516` review — fleet/tenant authority split, operation permissions on both ingress paths, bound invites + atomic accept, scoped queries + narrowed partner DTOs, audited access changes, `auth_version` privilege revalidation + bounded session revocation, control-plane encryption incl. keyed DbUp migrations + keyed recovery, production-profile separation, BFF token custody → opaque `__Host-` handles over API-side `bff_sessions` | Done — all 10 phases incl. the MPE-279 release/recovery gate |
+| Supply-chain remediation (MPE-439) | December 2026 servicing patch — remained on .NET 10 per ADR-0001, aligned Docker SDK/runtime lines, moved NuGet packages to latest net10-compatible patched versions, and cleared npm high/critical audit findings in both clients | Done |
 
 ## Wiki pages
 

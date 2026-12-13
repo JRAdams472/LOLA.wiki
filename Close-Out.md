@@ -68,6 +68,25 @@ permission-matrix re-run, invariant evidence map, recovery rehearsal
 (migrate → snapshot → rekey → restore → wrong/absent-key denial),
 docs/wiki refresh, and the final OWASP + ADR-drift gate on MPE-270.
 
+## December 2026 dependency remediation (MPE-439)
+
+The December supply-chain patch was deliberately narrow: LOLA stayed on
+`net10.0` per ADR-0001, aligned the API Dockerfile build/runtime images on
+the .NET 10 line, and moved security-relevant NuGet packages to the latest
+versions that explicitly support .NET 10 instead of freezing stale 10.x
+pins. `Microsoft.Bcl.Cryptography` is now an explicit patched control-plane
+reference, superseding the vulnerable transitive 10.0.2 resolution.
+
+MPE-440 landed the .NET/runtime/megaplan patch train; MPE-441 landed the
+npm lockfile remediation. Final evidence: `dotnet list package
+--vulnerable --include-transitive` reports no vulnerable packages in any
+project; `npm audit --audit-level=high` exits zero in both clients;
+production-only audit remains clean. Full verification after the final
+rebase was 990/990 .NET tests and 301/301 web/portal tests green. The
+remaining 18 moderate advisories in each client are dev-only Jest 30.5.x
+`glob`/`minimatch` transitives with no safe non-downgrade upstream fix;
+that refresh remains tracked as MPE-215.
+
 ## Phase-2 close-out (M20)
 
 M20 re-verified the M15–M19 operating layer rather than adding feature
